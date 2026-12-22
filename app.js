@@ -6,6 +6,7 @@ const mongoose = require('mongoose');   // tambahkan di antara require lainnya
 
 const logger = require('./middlewares/logger');
 const authRoutes = require('./routes/authRoutes');   // bersama require lainnya
+const asalMahasiswaRoutes = require('./routes/asalMahasiswaRoutes');
                    
 const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 
@@ -41,6 +42,7 @@ app.get('/', (req, res) => {
 
 // ---------- Route per modul ----------
 app.use('/mahasiswa', mahasiswaRoutes);
+app.use('/asal-mahasiswa', asalMahasiswaRoutes);
 app.use('/fakultas', fakultasRoutes);
 app.use('/prodi', prodiRoutes);
 app.use('/dosen', dosenRoutes);
